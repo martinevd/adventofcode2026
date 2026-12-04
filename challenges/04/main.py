@@ -4,12 +4,12 @@ with open("input.txt", encoding="utf-8") as f:
 
 def find_len_pattern(barecode):
     """ 
-    Soit k
+    Soit k la longueur d'un motif
     Grossomodo, on coupe le barecode en part de k
-    Pour que k soit correcte, il faut que chaque couleur (exception avec le ?) soit identique à la couleur sur toutes les autres parts
-    Donc si on pose 0 <= i < k, il faut que toutes chaque couleur appartenant à la classe d'équivalence de i modulo k soit les mêmes (exception si c'est un ?)
+    Pour que k soit correcte, il faut que chaque couleur soit identique aux couleurs à la même place sur toutes les autres parts. (NOTE : on suppose que si on voit "?", il prend la couleur que l'on souhaite avoir)
+    Donc si on pose 0 <= i < k, il faut que chaque couleur appartenant à la classe d'équivalence de i modulo k soit les mêmes.
 
-    Comme on cherche k le plus petit, on vérifie la condition en commencant par k=1 puis en l'incrémentant petit à petit jusqu'à que la condition fonctionne.
+    Comme on cherche k le plus petit, on vérifie la condition en commencant par k=1 puis en l'incrémentant petit à petit jusqu'à que la condition fonctionne (nécessairement si on arrive à k = n, il y a une couleur par classe d'équivalence et la condition est forcément respectée).
     """
     n = len(barecode)
     for k in range(1,n+1):
